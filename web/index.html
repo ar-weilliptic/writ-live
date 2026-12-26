@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writ · Refund authorization</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand"><img src="/mark.svg" width="32" height="32" alt="">Weilliptic <span class="divider"></span> Writ</div>
+<div class="navgroup"><span class="env"><i></i>Local sandbox</span><button class="quiet" id="about"><i data-i="info"></i>What’s live?</button></div></div></header>
+<main class="wrap">
+<div class="title"><div><h1>Refund authorization</h1><p>Can an agent still issue a refund after the merchant revokes access?</p></div>
+<div class="actions"><button class="btn" id="reset"><i data-i="rotate-ccw"></i>Reset</button><button class="btn primary" id="play"><i data-i="play"></i>Run live demo</button></div></div>
+<div id="error" role="alert" hidden></div>
+<section class="flow" aria-label="Execution path">
+<div class="trace"><div id="nodes"></div></div>
+<div class="feedback"><div role="status" aria-live="polite" id="status">Connecting to the merchant…</div>
+<div id="stepper" hidden><button id="pause" title="Pause" aria-label="Pause"><i data-i="pause"></i></button><span id="position"></span><button id="next" title="Next step" aria-label="Next step"><i data-i="step-forward"></i></button><button id="stop" title="Stop walkthrough" aria-label="Stop walkthrough"><i data-i="x"></i></button></div></div>
+</section>
+<section class="compare" id="comparison" aria-label="Results after revocation" hidden></section>
+<div class="console">
+<section class="panel request"><div class="heading"><h2><i data-i="send"></i>Agent request</h2><span class="mono orderid">ORD-1042</span></div>
+<div class="body">
+<div class="fields"><label>Operator<select id="actor"><option value="jordan">Jordan · Manager</option><option value="alice">Alice · Read only</option></select></label><label>Refund amount<span class="money"><input id="amount" value="24.00" type="text" inputmode="decimal" autocomplete="off" aria-label="Refund amount"></span></label></div>
+<div class="field">Route</div>
+<div class="seg" aria-label="Request route" role="group"><button id="gateway" aria-pressed="true"><i data-i="network"></i>Via gateway</button><button id="direct" aria-pressed="false"><i data-i="arrow-right"></i>Direct to tool</button></div>
+<div id="reqinfo">Gateway policy checks the operator, agent and $75 limit.</div>
+<div class="runrow"><button class="btn primary" id="issue">Issue refund<i data-i="arrow-right"></i></button><button class="btn" id="hold" title="Hold a request after the gateway check"><i data-i="circle-pause"></i>Hold</button></div>
+<button class="textbtn" id="lookup"><i data-i="search"></i>Look up order</button>
+</div></section>
+<section class="panel merchant"><div class="heading"><h2><i data-i="shield-check"></i>Merchant controls</h2><span id="revision" class="mono"></span></div>
+<div class="body">
+<div class="seg" aria-label="Enforcement" role="group"><button id="baseline" aria-pressed="false">Gateway only</button><button id="writ" aria-pressed="true"><i data-i="shield-check"></i>With Writ</button></div>
+<div id="controlrows"></div>
+</div></section>
+<section class="panel ledger"><div class="heading"><h2><i data-i="receipt-text"></i>Payment ledger</h2><button class="textbtn" id="new"><i data-i="plus"></i>New order</button></div>
+<div class="body"><div class="total"><div><div class="field">Refunded on this order</div><div id="balance">$0.00</div></div>
+<div id="cardart" aria-hidden="true"><div class="chip"></div><div class="cardline"></div><div class="circles"></div></div></div>
+<div class="meter"><progress id="gauge" max="12000" value="0" aria-label="Amount refunded on this order"></progress></div>
+<div class="numbers"><span id="room">$120.00 remaining</span><span>$120.00 captured</span></div>
+<div class="summary"><div><b id="posted">0</b>Posted</div><div><b id="blocked">0</b>Stopped</div><div><b id="declined">0</b>Declined</div></div>
+<button class="textbtn" id="ledger"><i data-i="list-checks"></i>View processor records<i data-i="chevron-right"></i></button>
+</div></section>
+</div>
+<section class="panel journal"><div class="heading"><h2><i data-i="history"></i>Activity <span id="count"></span></h2><div class="actions">
+<button class="quiet" id="verify"><i data-i="badge-check"></i><span>Verify evidence</span></button><a class="btn small" download href="/api/export" id="export"><i data-i="download"></i>Export JSON</a></div></div>
+<div id="rows"></div></section>
+<footer>Simulated USD payments · Local IdentityToken service · WADK permission checks <span id="run"></span></footer>
+</main>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" aria-label="Close"><i data-i="x"></i></button></div><div id="detail"></div></dialog>
+</body></html>

@@ -1,0 +1,16 @@
+.runs/
+__pycache__/
+.venv/
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+*.sqlite*
+*.log
+*.pyc
+.ruff_cache/
+.coverage
+dist/
+build/
