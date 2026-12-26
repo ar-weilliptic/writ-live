@@ -344,7 +344,7 @@ $('about').onclick=()=>show('What’s live?',`
  <p>The application explicitly checks the operator in addition to the agent. Automatic originator checks, credential isolation and replay protection are marked planned in the paper. The application signs its own evidence for all three paths.</p>
  <p><a target="_blank" rel="noopener noreferrer" href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-fine-grained-access-control.html">AWS describes gateway lookups to external authorization services</a> and <a target="_blank" rel="noopener noreferrer" href="https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/ai-application-access.html">checks within tools</a>.</p>`);
 (async()=>{
- try{s=await api('state');token=s.token;render()}catch(e){fail(e)}
+ try{s=await api('state');token=s.token;if(s.build_lab){$('buildLink').hidden=false;$('buy').hidden=true}render()}catch(e){fail(e)}
 })();
 // Change one provider grant at a time on independent test ledgers.
 function compareEdits(result){

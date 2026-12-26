@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writ • Build or buy</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/ap.css"><link rel="stylesheet" href="/build.css"><script src="/build.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand"><img width="31" height="31" src="/mark.svg" alt="">Writ <span>Build or buy</span></div>
+ <nav><span class="env">Local sandbox</span><a href="/">Invoice demo</a><button id="sdk"><i data-i="info"></i>SDK details</button></nav>
+</div></header>
+<main class="wrap">
+ <div class="title"><div><h1>What would you pay Writ to handle?</h1>
+ <p>Give the same $48,250 payment to a custom integration and Weilliptic’s Python SDK.</p></div>
+ <button id="run" class="btn primary" disabled><i data-i="play"></i>Run six checks</button></div>
+ <div id="error" role="alert" hidden></div>
+ <div class="tabs" role="group" aria-label="Comparison">
+   <button id="testsTab" aria-pressed="true"><i data-i="flask-conical"></i>Live tests</button>
+   <button id="sourceTab" aria-pressed="false"><i data-i="git-branch"></i>Code you maintain</button>
+   <button id="costTab" aria-pressed="false"><i data-i="circle-dollar-sign"></i>Break-even price</button>
+ </div>
+ <section id="tests">
+  <div class="brief">
+   <div><div class="eyebrow">Change request &nbsp; / &nbsp; INV-123</div>
+   <h2>Add a compliance hold before payment</h2>
+   <p>Acme and Treasury must both authorize the agent. A new rule requires checking Compliance for a hold and notifying all three organizations of the decision.</p></div>
+   <div class="rule"><div>New authorization rule</div><code>payments.acme &amp; release.treasury<br><b>&amp; !hold.compliance</b></code></div>
+  </div>
+  <div class="workspace">
+   <div class="panel checkpanel">
+    <div class="panelhead"><h2>Payment tests</h2><span id="progress" role="status">Ready</span></div>
+    <table class="testgrid"><colgroup><col class="first"><col><col></colgroup>
+    <thead><tr><th>Scenario</th><th>Custom code</th><th class="writ">Writ SDK</th></tr></thead>
+    <tbody id="list"></tbody></table>
+    <div class="tools"><span>Notices received / expected</span><button id="download" disabled><i data-i="download"></i>Export run</button></div>
+   </div>
+   <div class="panel inspectpanel"><div class="panelhead"><h2>Decision trace</h2><span id="caseCount">01 / 06</span></div>
+    <div id="inspection"></div>
+   </div>
+  </div>
+  <div class="callout"><div id="finding">Both paths get fresh gateway checks and separate payment ledgers. Run the tests to see what the SDK does for you.</div><button class="btn" id="toSource">Compare code<i data-i="arrow-right"></i></button></div>
+ </section>
+ <section id="source" hidden>
+  <div class="brief"><div><div class="eyebrow">Implementation</div><h2>Who owns the policy logic?</h2>
+  <p>Both integrations accept a new condition without changing the payment function. The SDK supplies the rule evaluator, unavailable-lookup handling and verdict publication. The custom adapter implements them explicitly.</p></div>
+  <button class="btn" id="toCost">Calculate break-even<i data-i="arrow-right"></i></button></div>
+  <div class="codes"><div class="panel"><div class="panelhead"><h2>Custom integration</h2><span>Python</span></div><pre id="customSource"></pre></div>
+  <div class="panel"><div class="panelhead"><h2>Weilliptic SDK integration</h2><span>Python</span></div><pre id="writSource"></pre><p class="inset" id="revision"></p></div></div>
+  <div class="panel joint"><h2>What stays with the customer</h2><p>Both paths still need caller authentication, business policy, integration with providers, tests, monitoring and handling of missing notices. The same application supplies the verified wallet, gateway and signed ledger in this test. The code above is read from the running Python functions.</p>
+  <p>The custom adapter handles this set of required and forbidden groups. WADK also supports alternatives and organization-level permissions. You can use an existing policy engine to supply similar behavior.</p>
+  <details><summary>Show the custom HTTP adapter</summary><pre id="transport"></pre></details></div>
+ </section>
+ <section id="cost" hidden>
+  <div class="modelHead"><div><h2>Compare three operating models</h2><p>The SDK is MIT-licensed. A fee only makes financial sense if a paid service takes enough work off your team.</p></div>
+  <label>Illustrative assumptions<select id="preset"><option value="same">Same operating effort</option><option value="managed">Service saves 3 hours a month</option><option value="existing">Already integrated</option><option value="your">Your own inputs</option></select></label></div>
+  <div class="model">
+   <div class="panel inputs">
+    <div class="panelhead"><h2>Customer estimates</h2><span>USD</span></div>
+    <div class="general">
+      <label>Years<input type="number" min="1" max="10" id="years" step="1"></label>
+      <label>Hourly cost ($)<input type="number" min="0" id="rate" step="1"></label>
+      <label>Annual fee ($)<input type="number" min="0" id="fee" step="1"></label>
+    </div>
+    <table class="estimates"><thead><tr><th>Option</th><th>Setup hours</th><th>Hours / month</th><th>Other $ / year</th></tr></thead><tbody id="options"></tbody></table>
+    <p class="inset">Include integration and rollout once, then engineering, support and on-call time each month. Other costs include infrastructure. Only the paid option adds the annual fee.</p>
+   </div>
+   <div class="panel forecast" aria-live="polite" id="forecast"></div>
+  </div>
+  <div class="panel joint"><h2>What the experiment can establish</h2><p id="business"></p>
+   <p>All preset costs and hours are examples. They are separate from the live test data. No Weilliptic quote, service commitment or measured labor savings are assumed.</p>
+   <details><summary>How the calculation works</summary><p>Each total equals setup hours plus monthly hours over the term, multiplied by the hourly cost, plus other annual costs over the term. For the paid option, add the fee each year. The annual ceiling is the cheaper alternative’s total minus the paid option’s cost before fees, divided by the number of years. The model uses undiscounted USD and rounds the ceiling down to cents.</p></details></div>
+ </section>
+ <footer><span>Weilliptic Writ &nbsp; / &nbsp; Simulated services and payments. No live chain.</span><span id="suiteID"></span></footer>
+</main>
+<dialog id="modal" aria-labelledby="topic"><div class="head"><h2 id="topic"></h2><button id="close" aria-label="Close"><i data-i="x"></i></button></div><div id="detail"></div></dialog>
+</body>
+</html>
