@@ -1,0 +1,28 @@
+#!/bin/bash
+# The only remote methods invoked by the local web server.
+set -euo pipefail
+cd "$HOME/writ-rs-lab"
+case "$1" in release|reread) wallet=agent ;; audit) wallet=auditor ;; *) exit 2;; esac
+[[ $2 =~ ^[a-z2-7]{58}$ && $3 =~ ^[a-zA-Z0-9_-]{1,64}$ ]]
+[[ -s $wallet/wallet.wc && $(cat deployed.id) == "$2" ]]
+method() {
+  echo "execute -n $2 -m $1 -i '{\"case_id\":\"$3\"}'" | ./run "$wallet" | grep '^{"batch_author"'
+}
+if [[ $1 == audit ]]; then
+  who=$(echo "wallet show" | ./run auditor | sed -nE 's/^ *"address": "([a-f0-9]{72})".*/\1/p' | head -1)
+  [[ -n $who ]]
+  jq -cn --arg auditor "$who" '{auditor:$auditor}'
+fi
+if [[ $1 == release ]]; then
+  response=$(method release "$2" "$3")
+  echo "$response"
+fi
+# A fresh query may arrive at a member still applying the finalized mutation.
+# Poll the public receipt only. Never retry a mutation.
+for i in 1 2 3 4; do
+  value=$(method receipt "$2" "$3")
+  if ! jq -e '.status=="Finalized" and (.txn_result|fromjson|.Ok=="null")' <<<"$value" >/dev/null; then break; fi
+  if [[ $1 == release ]] && jq -e '.status=="Failed"' <<<"$response" >/dev/null; then break; fi
+  sleep "$i"
+done
+echo "$value"

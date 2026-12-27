@@ -1,0 +1,22 @@
+#!/bin/bash
+set -euo pipefail
+cd "$HOME/writ-rs-lab"
+umask 077
+source ids
+mkdir -m700 identity
+cp "$HOME"/weilliptic-poc/identity/{key_management,identity}.{wasm,widl} "$idir/"
+for org in acme treasury compliance; do
+  echo "register_identity_tokens -k $idir/key_management.wasm -l $idir/key_management.widl -n $org -w $idir/identity.widl -m $idir/identity.wasm -s '[\"$manager\"]'" |
+    ./run operator | grep "security is successfully setup with WNS identity name identity::$org"
+done
+sleep 4
+for pair in acme:payments treasury:release compliance:hold; do
+  org=${pair%:*}
+  group=${pair#*:}
+  echo "define_subgroup -n $org -g $group -s '[\"$manager\"]'" |
+    ./run operator | grep '^{"batch_author"' | jq -e '.status=="Finalized"'
+  if [[ $org != compliance ]]; then
+    echo "set_permissions -n $org -g $group -p Execution -s '[\"$agent\"]'" |
+      ./run operator | grep '^{"batch_author"' | jq -e '.status=="Finalized"'
+  fi
+done

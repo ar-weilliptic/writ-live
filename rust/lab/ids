@@ -1,0 +1,5 @@
+manager=$(echo 'wallet show'|./run operator | sed -nE 's/^ *"address": "([a-f0-9]{72})".*/\1/p' |head -1)
+agent=$(echo 'wallet show'|./run agent | sed -nE 's/^ *"address": "([a-f0-9]{72})".*/\1/p' |head -1)
+pod=$(echo list_weilpods|./run operator|sed -nE 's/^ *"weilpod_name": "(POD_[0-9a-f]{32})".*/\1/p'|head -1)
+[[ -n $manager && -n $agent && $manager != "$agent" && -n $pod ]] || exit 2
+idir=$PWD/identity

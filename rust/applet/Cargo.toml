@@ -1,0 +1,25 @@
+[package]
+name = "writ-invoice"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+# Separate from the off-chain server. WeilChain supplies the VM imports.
+[workspace]
+members = ["host"]
+resolver = "2"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+weil-rs = { git = "https://github.com/weilliptic-public/wadk.git", rev = "28d8b34c5df7c6ea1fc0a5e9906972a53f3a5ac4" }
+weil-macros = { git = "https://github.com/weilliptic-public/wadk.git", rev = "28d8b34c5df7c6ea1fc0a5e9906972a53f3a5ac4" }
+weil-contracts = { git = "https://github.com/weilliptic-public/wadk.git", rev = "28d8b34c5df7c6ea1fc0a5e9906972a53f3a5ac4" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = "symbols"

@@ -1,0 +1,30 @@
+#!/bin/bash
+set -eu
+cd "$HOME/writ-rs-lab"
+umask 077
+mkdir -p discovery/api/v1
+sudo -n microk8s kubectl get pods -n writ -l app=weilliptic -o json | jq -e 'select(.items|length==14) | del(.items[].metadata.managedFields)' >discovery/api/v1/pods
+cat >writ.config <<'YAML'
+apiVersion: v1
+kind: Config
+current-context: writ
+contexts:
+- name: writ
+  context:
+    cluster: writ
+    namespace: writ
+    user: reader
+clusters:
+- name: writ
+  cluster:
+    server: http://127.0.0.1:19793
+users:
+- name: reader
+  user: {}
+YAML
+python3 -m http.server 19793 --bind 127.0.0.1 --directory discovery >discovery.log 2>&1 &
+pid=$!
+trap 'kill "$pid" 2>/dev/null || true' EXIT
+sleep 1
+kill -0 "$pid"
+bash deploy-system

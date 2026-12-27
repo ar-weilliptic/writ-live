@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+cd "$HOME/writ-rs-lab"; umask 077
+source ids
+hash=$(sha256sum writ_invoice.wasm |awk '{print $1}')
+jq -n --arg contract "$(cat deployed.id)" --arg digest "$hash" --arg caller "$agent" --arg pod "$pod" '{contract:$contract,digest:$digest,caller:$caller,pod:$pod}' >deployment.json

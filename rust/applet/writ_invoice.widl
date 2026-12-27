@@ -1,0 +1,16 @@
+record Receipt {
+    case_id: string,
+    invoice_id: string,
+    cents: u64,
+    currency: string,
+    caller: string,
+    origin: string,
+    txn_id: string,
+    block_height: u64,
+    policy: string
+}
+
+interface WritInvoice {
+    mutate func release(case_id: string) -> result<Receipt, string>;
+    query func receipt(case_id: string) -> option<Receipt>
+}

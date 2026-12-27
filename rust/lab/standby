@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+cd "$HOME/writ-rs-lab"
+umask 077
+lab() { sudo -n microk8s kubectl --namespace=writ "$@"; }
+lab get pod sentinel-us-west1-0-0 -o json | jq -e '
+  select(.spec.automountServiceAccountToken==false and .spec.activeDeadlineSeconds==21600)
+  | {apiVersion:"v1",kind:"Pod",metadata:{name:"sentinel-us-west1-1-0",labels:{app:"weilliptic"}},
+     spec:(.spec|del(.nodeName)|.hostname="sentinel-us-west1-1-0")}' | lab create -f -
+lab wait --for=condition=Ready --timeout=90s pod sentinel-us-west1-1-0
+sleep 22
+bash wallets auditor

@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+cd "$HOME/writ-rs-lab"
+umask 077
+ip=$(sudo -n microk8s kubectl -n writ get pod sentinel-us-west1-0-0 -o jsonpath='{.status.podIP}')
+[[ $ip == 10.1.* ]]
+# Only a filtered pod list is visible to the evaluation installer. Do not
+# log generated wallet material or mount a host wallet inside the container.
+sudo -n docker run --rm -v "$PWD/writ.config:/root/.kube/config:ro" \
+  --network=host --add-host="sentinel-local.unweil.me:$ip" --name writ-demo-init \
+  -e WC_PATH=/tmp -e WEIL_REGION_INDEX=1 -e PYTHONUNBUFFERED=1 \
+  weilliptic-deployer:latest --region-index 1 --skip-mcps --skip-assets 2>&1 |
+  grep -E '^TOTAL: |POC Deployment Complete' >system-status.log
+grep '0 failed' system-status.log

@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+cd "$HOME/writ-rs-lab"
+source ids
+contracts=$(echo "list_smartcontracts -w $pod -s 60" |./run operator)
+registry=$(awk '/┆ wnsregistry +┆/{print $6}' <<<"$contracts")
+resolver=$(awk '/┆ wnsresolver +┆/{print $6}' <<<"$contracts")
+[[ $registry =~ ^[a-z2-7]{58}$ && $resolver =~ ^[a-z2-7]{58}$ ]]
+{
+for org in acme treasury compliance; do
+  namehash=$({ head -c32 /dev/zero; printf '%s' "$org" | openssl dgst -sha3-256 -binary; } | openssl dgst -sha3-256 -r | awk '{print $1}')
+  if [[ ${1:-} != --tld-registered ]]; then
+    echo "execute -n $registry -m register_tld -i '{\"label\":\"$org\",\"resolver\":\"$resolver\"}'"
+  fi
+  echo "execute -n $resolver -m register -i '{\"name\":\"$org\",\"name_hash\":\"$namehash\"}'"
+done
+} | ./run operator | grep '^{"batch_author"'|jq -c '[.status,.txn_result]'

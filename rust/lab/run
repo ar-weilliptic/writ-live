@@ -1,0 +1,14 @@
+#!/bin/bash
+# In the evaluation VM only. Resolve the CLI in a process-private mount namespace.
+set -euo pipefail
+cd "$HOME/writ-rs-lab"
+umask 077
+case "$1" in agent|operator) index=0 ;; auditor) index=1 ;; *) exit 2;; esac
+pod=$(sudo -n microk8s kubectl -n writ get pod sentinel-us-west1-$index-0 -o json)
+ip=$(jq -er 'select(.spec.subdomain=="weilliptic" and .spec.automountServiceAccountToken==false and .spec.activeDeadlineSeconds==21600) | .status.podIP' <<<"$pod")
+[[ $ip == 10.1.* ]]
+hosts=$(mktemp "$PWD/.hosts.XXXXXX")
+trap 'unlink "$hosts"' EXIT
+{ echo "$ip sentinel-local.unweil.me"; grep -v 'sentinel-local.unweil.me' /etc/hosts; } > "$hosts"
+{ echo 'connect -h sentinel-local.unweil.me'; cat; echo exit; } |
+  sudo -n unshare -m bash -c 'mount --bind "$2" /etc/hosts && runuser -u ubuntu -- env WC_PATH="$PWD/$1" timeout 100s /usr/local/bin/cli' -- "$1" "$hosts"

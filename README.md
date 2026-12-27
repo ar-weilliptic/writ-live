@@ -1,5 +1,11 @@
 # Writ payment comparison
 
+## Rust operator demo
+
+Run **Run Writ Rust.command** and open [the Rust console](http://127.0.0.1:8817/). The live test records an invoice authorization on WeilChain, loses the processor’s copy and retrieves it through a second Sentinel. Both local gateways share one administrator. The [Rust setup and operating guide](rust/README.md) covers the real chain, local Wasm drill and separately signed operator reports.
+
+## Earlier Python comparison
+
 Run the same invoice through a reusable custom guard and the Python Weilliptic Applet Development Kit (WADK). Compare the actual payment and notice outcomes, inspect the code that ran, then evaluate a hypothetical service fee against both custom code and a self-managed SDK.
 
 ## Start locally

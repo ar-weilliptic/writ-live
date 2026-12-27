@@ -1,0 +1,63 @@
+#!/bin/bash
+# Only use against the disposable deployment, with no concurrent releases.
+set -euo pipefail
+cd "$HOME/writ-rs-lab"
+umask 077
+source ids
+contract=$(cat deployed.id)
+[[ $contract =~ ^[a-z2-7]{58}$ && ${2:-$contract} == "$contract" ]]
+exec 9>.policy.lock
+flock -n 9
+prefix=writ-policy-$(date +%s)
+contracts=$(echo "list_smartcontracts -w $pod -s 60" | ./run operator)
+# Query the exact group key after every change. CLI remove_permissions can
+# return Finalized even if a subgroup-prefixed key remains active.
+change() {
+  local identity km request expect ok
+  identity=$(awk -v target="identity::$2" '$4==target{print $6}' <<<"$contracts")
+  [[ $identity =~ ^[a-z2-7]{58}$ ]]
+  km=$(echo "execute -n $identity -m get_data -i '{\"key\":\"key_management_addr\"}'" |
+      ./run operator | grep '^{"batch_author"' | jq -er '.txn_result|fromjson|.Ok|fromjson')
+  [[ $km =~ ^[a-z2-7]{58}$ ]]
+  request="-i '{\"key\":\"${3}_$agent\",\"purpose\":\"Execution\"}'"
+  expect=true
+  if [[ $1 == remove_key ]]; then expect=false; fi
+  echo "execute -n $km -m $1 $request" | ./run operator |
+    grep '^{"batch_author"' | jq -e '.status=="Finalized" and (.txn_result|fromjson|has("Ok"))' >/dev/null
+  for _ in {1..6}; do
+    sleep 2
+    ok=$(echo "execute -n $km -m key_has_purpose $request" | ./run operator |
+      grep '^{"batch_author"' | jq -er 'select(.status=="Finalized")|.txn_result|fromjson|.Ok')
+    if [[ $ok == "$expect" ]]; then return 0; fi
+  done
+  echo "Could not confirm $2 $3 permission change" >&2
+  return 1
+}
+probe() {
+  ./transact release "$contract" "$prefix-$1" >"$prefix-$1-$2.jsonl"
+  jq -se --arg expected "$2" '
+    length==2 and .[1].status=="Finalized" and
+    (if $expected=="allowed" then .[0].status=="Finalized" and .[0].txn_result==.[1].txn_result and .[0].txn_result!="{\"Ok\":\"null\"}"
+     elif $expected=="duplicate" then .[0].status=="Failed" and (.[0].txn_result|contains("case already released")) and (.[1].txn_result|contains("INV-123"))
+     else .[0].status=="Failed" and (.[0].txn_result|contains("not authorized")) and (.[1].txn_result|fromjson|.Ok=="null") end)
+  ' "$prefix-$1-$2.jsonl" >/dev/null
+  if [[ $format == --json ]]; then
+    jq -sc '{release:.[0],query:.[1]}' "$prefix-$1-$2.jsonl"
+  else
+    echo "$prefix-$1 $2 confirmed"
+  fi
+}
+format=${1:-text}
+probe initial allowed
+probe initial duplicate
+trap 'change remove_key compliance hold' EXIT
+change add_key compliance hold
+probe hold denied
+change remove_key compliance hold
+trap - EXIT
+trap 'change add_key treasury release' EXIT
+change remove_key treasury release
+probe revoked denied
+change add_key treasury release
+trap - EXIT
+probe restored allowed

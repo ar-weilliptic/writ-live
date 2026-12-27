@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writ · WeilChain operators</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a href="#network" class="brand"><img src="/mark.svg" alt="" width="33" height="33">Writ<span>WeilChain operators</span></a>
+      <nav aria-label="Demo views">
+        <a href="#network" aria-current="page"><i data-icon="network"></i>Live network</a>
+        <a href="#drill"><i data-icon="flask-conical"></i>Dispute drill</a>
+        <a href="#decision"><i data-icon="badge-dollar-sign"></i>Why pay?</a>
+      </nav>
+      <span class="environment"><i data-icon="binary"></i>Rust · WADK</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript>Enable JavaScript to inspect the network and run the dispute drill.</noscript>
+    <div class="notice bad" role="alert" id="connection" hidden>
+      <span id="connection-error"></span>
+      <button type="button" data-refresh><i data-icon="rotate-cw"></i>Retry</button>
+    </div>
+
+    <section id="network" aria-labelledby="network-title">
+      <div class="intro">
+        <div>
+          <h1 id="network-title">Who can prove the payment was authorized?</h1>
+          <p>A bank disputes a payment after the processor loses its audit log.</p>
+        </div>
+        <a class="secondary" href="#recovery-test"><i data-icon="route"></i>Test receipt recovery</a>
+      </div>
+      <div class="band">
+        <div class="invoice">
+          <span class="bank"><i data-icon="banknote"></i></span>
+          <div><small>INV-123 · Test payment</small><strong>$48,250</strong></div>
+        </div>
+        <div><small>Validators ready</small><strong id="ready">—</strong></div>
+        <div><small>Local administrators</small><strong id="admins">—</strong></div>
+        <div><small>Operator agreement</small><strong id="agreement" class="word">Unverified</strong></div>
+      </div>
+
+      <article id="chain" aria-labelledby="chain-title">
+        <div class="chain-head">
+          <div>
+            <div class="heading">
+              <h2 id="chain-title"><i data-icon="receipt-text"></i>Local chain receipt</h2>
+              <span id="release-status"></span>
+            </div>
+            <p class="meta">The Rust applet records a test authorization on WeilChain. No money moves.</p>
+          </div>
+          <div class="actions">
+            <button class="primary" id="release" disabled><i data-icon="send"></i>Release test invoice</button>
+            <button class="secondary" id="reread" disabled><i data-icon="rotate-cw"></i>Read again via Sentinel</button>
+          </div>
+        </div>
+        <p id="live-progress" role="status" hidden></p>
+        <div id="live-error" class="notice bad" role="alert" hidden></div>
+        <div id="applet" aria-live="polite"><p class="meta">Checking for a saved receipt…</p></div>
+        <div class="test-links">
+          <a href="#recovery-test"><i data-icon="route"></i>Second Sentinel recovery</a>
+          <a href="#policy-test"><i data-icon="shield-check"></i>On-chain permission tests</a>
+        </div>
+      </article>
+
+      <div class="grid">
+        <article>
+          <div class="heading">
+            <h2><i data-icon="server"></i>Local network</h2>
+            <button type="button" data-refresh><i data-icon="rotate-cw"></i>Refresh</button>
+          </div>
+          <div id="local" aria-live="polite"><p>Checking Multipass…</p></div>
+          <div class="rule"></div>
+          <h3>What the SDK leaves to your team</h3>
+          <p class="meta">The SDK checks the release rules. Someone still has to run separately controlled nodes, protect the keys and get the bank a receipt if the processor goes offline.</p>
+          <a class="case-link" href="#decision">Compare operating costs<i data-icon="arrow-right"></i></a>
+        </article>
+
+        <article>
+          <div class="heading"><h2><i data-icon="shield-check"></i>Operator reports</h2><span id="report-status"></span></div>
+          <p>Ask each operator to read the same case through its own Sentinel and sign the result with the Rust CLI.</p>
+          <div id="pins"></div>
+          <form id="verify-form">
+            <input id="files" type="file" accept=".json,application/json" multiple hidden>
+            <div class="drop" id="drop">
+              <i data-icon="upload"></i>
+              <strong>Import signed reports</strong>
+              <p id="file-count">Drop JSON files here or select them below.</p>
+              <div class="actions">
+                <button class="secondary" id="select-files" type="button">Choose files</button>
+                <button type="button" id="paste" aria-controls="records" aria-expanded="false">Paste JSON</button>
+              </div>
+            </div>
+            <textarea id="records" aria-label="Signed JSON reports" rows="5" placeholder="Paste one signed report or an array of reports" spellcheck="false" hidden></textarea>
+            <div class="actions" id="verify-actions" hidden>
+              <button class="primary" id="verify" type="submit" disabled><i data-icon="shield-check"></i>Verify reports</button>
+              <button type="button" id="clear-reports">Clear</button>
+            </div>
+          </form>
+          <div class="notice bad" role="alert" id="verify-error" hidden></div>
+          <div id="verification" aria-live="polite"></div>
+          <p class="footnote"><i data-icon="info"></i>Matching signatures show that the keys signed the same receipt. Confirm separate ownership and control with each operator.</p>
+        </article>
+      </div>
+
+      <article id="recovery-test" aria-labelledby="recovery-title" tabindex="-1">
+        <div class="chain-head">
+          <div>
+            <div class="heading">
+              <h2 id="recovery-title"><i data-icon="route"></i>Recover a missing receipt</h2>
+              <span id="recovery-status" aria-live="polite"></span>
+            </div>
+            <p class="meta">The test uses two Sentinels on this Mac under one administrator and leaves the primary online.</p>
+          </div>
+          <button type="button" class="primary" id="recover" disabled><i data-icon="play"></i>Test recovery via second Sentinel</button>
+        </div>
+        <div class="recovery-steps">
+          <div>
+            <h3>Before · Primary Sentinel</h3>
+            <p class="meta">Release a new test case, then delete its temporary receipt file. No money moves.</p>
+            <div id="primary-result"></div>
+          </div>
+          <div>
+            <h3>After · Second Sentinel</h3>
+            <p class="meta">Bypass the primary, read through a separate audit wallet and compare the receipt byte for byte.</p>
+            <div id="standby-result"></div>
+          </div>
+        </div>
+        <p id="recovery-progress" class="meta" role="status" hidden></p>
+        <div id="recovery-error" class="notice bad" role="alert" hidden></div>
+        <div id="recovery-result" aria-live="polite"></div>
+        <div class="recovery-links" id="recovery-links" hidden>
+          <button type="button" id="export-recovery"><i data-icon="download"></i>Export recovery JSON</button>
+          <a href="#decision">When would you pay?<i data-icon="arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article id="policy-test" aria-labelledby="policy-title" tabindex="-1">
+        <div class="chain-head">
+          <div>
+            <div class="heading">
+              <h2 id="policy-title"><i data-icon="shield-check"></i>On-chain permission tests</h2>
+              <span id="policy-status" aria-live="polite"></span>
+            </div>
+            <p class="meta">Five cases include a compliance hold and revocation. This 45–70 second test changes and restores the agent’s temporary grants on the local chain only.</p>
+          </div>
+          <button type="button" class="primary" id="policy" disabled><i data-icon="play"></i>Run live permission tests</button>
+        </div>
+        <p id="policy-progress" class="meta" role="status" hidden></p>
+        <div id="policy-error" class="notice bad" role="alert" hidden></div>
+        <div id="policy-result"></div>
+        <button type="button" class="case-link" id="export-policy" hidden><i data-icon="download"></i>Export permission tests</button>
+      </article>
+    </section>
+
+    <section id="drill" aria-labelledby="drill-title" hidden>
+      <div class="intro">
+        <div>
+          <h1 id="drill-title">Can you recover the authorization?</h1>
+          <p>Run the Rust applet, then lose one receipt and tamper with another.</p>
+        </div>
+        <div class="actions">
+          <button class="secondary" id="export" hidden><i data-icon="download"></i>Export JSON</button>
+          <button class="primary" data-run disabled><i data-icon="play"></i>Run dispute drill</button>
+        </div>
+      </div>
+      <div class="band">
+        <div class="invoice">
+          <span class="bank"><i data-icon="banknote"></i></span>
+          <div><small>INV-123 · Test payment</small><strong>$48,250</strong></div>
+        </div>
+        <div><small>Cases allowed</small><strong id="allows">—</strong></div>
+        <div><small>Valid copies left</small><strong id="survived">—</strong></div>
+        <div><small>Recovery</small><strong class="word" id="recovery">Pending</strong></div>
+      </div>
+      <p class="context"><i data-icon="flask-conical"></i><span><b>Local Wasm test</b> · The compiled WADK applet runs on a simulated host. Three temporary signing keys live on this Mac. No validator vote or funds transfer occurs.</span></p>
+      <div class="notice bad" role="alert" id="drill-error" hidden></div>
+      <div class="grid">
+        <article>
+          <div class="heading"><h2><i data-icon="shield-check"></i>1. Authorize the release</h2><span class="eyebrow">SDK</span></div>
+          <p>Require both payment and treasury grants, reject a compliance hold and prevent a second release of the same case.</p>
+          <div id="tests" aria-live="polite">
+            <div class="prompt"><i data-icon="list-checks"></i>Run the drill to test the grants, a hold, an outage and revocation.</div>
+          </div>
+        </article>
+        <article>
+          <div class="heading"><h2><i data-icon="files"></i>2. Recover the evidence</h2><span class="eyebrow">Operations</span></div>
+          <p>Sign three copies of the application receipt. Delete one, change one and verify what remains against the original keys.</p>
+          <div id="copies" aria-live="polite">
+            <div class="prompt"><i data-icon="file-search"></i>Run the drill to see which copies can support the dispute.</div>
+          </div>
+        </article>
+      </div>
+      <article id="proof" hidden></article>
+      <div class="forward"><a href="#decision">When is this worth paying for?<i data-icon="arrow-right"></i></a></div>
+    </section>
+
+    <section id="decision" aria-labelledby="decision-title" hidden>
+      <div class="intro">
+        <div>
+          <h1 id="decision-title">When would you pay Weilliptic?</h1>
+          <p>The SDK gives either team the same release rules. Compare who can keep the evidence available during a dispute.</p>
+        </div>
+      </div>
+      <div class="band recommendation" aria-live="polite">
+        <span class="bank"><i data-icon="git-branch"></i></span>
+        <div><small>Buying decision</small><strong id="decision-label"></strong><p id="decision-detail"></p></div>
+      </div>
+      <div class="grid">
+        <article>
+          <div class="heading"><h2><i data-icon="list-checks"></i>Who can operate it?</h2></div>
+          <fieldset>
+            <legend>Can your team operate independent validators and collect evidence across organizations?</legend>
+            <div class="options">
+              <label><input type="radio" name="self" value="yes">Yes</label>
+              <label><input type="radio" name="self" value="no">No</label>
+              <label><input type="radio" name="self" value="unknown" checked>Unsure</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Has the proposed service demonstrated separate operator control and recovery?</legend>
+            <div class="options">
+              <label><input type="radio" name="provider" value="yes">Yes</label>
+              <label><input type="radio" name="provider" value="no">No</label>
+              <label><input type="radio" name="provider" value="unknown" checked>Unverified</label>
+            </div>
+          </fieldset>
+          <p class="footnote"><i data-icon="info"></i>Ask operators to show who holds the keys, take one system offline and recover the same receipt from another organization.</p>
+        </article>
+
+        <article>
+          <div class="heading"><h2><i data-icon="circle-dollar-sign"></i>Annual cost comparison</h2><span class="eyebrow">USD</span></div>
+          <p>Count only costs that change, including on-call time, hosting, key rotation and evidence collection.</p>
+          <div class="costs">
+            <label>Run it yourself<input type="number" id="own-cost" min="0" step="any" inputmode="decimal" placeholder="Annual cost"></label>
+            <label>Your remaining work with a service<input type="number" id="retained-cost" min="0" step="any" inputmode="decimal" placeholder="Annual cost"></label>
+            <label>Service quote (optional)<input type="number" id="quote" min="0" step="any" inputmode="decimal" placeholder="Annual fee"></label>
+          </div>
+          <div class="estimate" aria-live="polite">
+            <b id="threshold">Break-even service fee</b>
+            <p id="savings">Subtract the work you retain from the cost of operating it yourself. Enter your estimates to see the result.</p>
+          </div>
+        </article>
+      </div>
+      <article id="takeaway">
+        <div class="heading"><h2><i data-icon="activity"></i>Evidence from this demo</h2></div>
+        <p id="evidence"></p>
+        <div class="actions"><a href="#network">Inspect network<i data-icon="arrow-right"></i></a><a href="#drill">See dispute drill<i data-icon="arrow-right"></i></a></div>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap"><span>Writ · Rust operator demo</span><span>Synthetic invoice · No money moves</span></footer>
+</body>
+</html>

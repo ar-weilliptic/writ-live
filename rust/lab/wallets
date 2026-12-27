@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+cd "$HOME/writ-rs-lab"
+umask 077
+if [[ $# -eq 0 ]]; then set -- operator agent; fi
+for role in "$@"; do
+  case $role in agent|operator|auditor) ;; *) exit 2;; esac
+  mkdir -p "$role"
+  if [[ ! -s $role/wallet.wc ]]; then
+    [[ -z "$(ls -A "$role")" ]] || { echo 'Use an empty directory for a new test wallet.' >&2; exit 1; }
+    printf 'wallet setup -g\n1\n' | ./run "$role" >/dev/null 2>&1
+  fi
+  [[ -s $role/wallet.wc ]] || { echo "No demo wallet minted for $role." >&2; exit 1; }
+  chmod 600 "$role/wallet.wc"
+done

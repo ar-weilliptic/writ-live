@@ -1,0 +1,41 @@
+{
+  "auditor": "c4d655b4dea1f74f48d5b83904441149f06a35b3ab295a55b08092f6e62b5b62b9f404e4",
+  "case_id": "writ-loss-452df2b889994951b10b753f1a07c0c5",
+  "contract": "aaaaaavyeskdcenvjmfcw2642efl46sv7d7pxsbiqzrswhg5ixbheezamu",
+  "deleted": true,
+  "elapsed_ms": 660,
+  "primary": "sentinel-us-west1-0-0",
+  "proof": {
+    "namespace": "writ",
+    "original_sha256": "9fcc1cf945994a5a6d61d9a60f78836106aff17062e387fa5e9ee58f77065f14",
+    "query": {
+      "batch_author": "",
+      "batch_id": "",
+      "block_height": 0,
+      "creation_time": "",
+      "method_kind": "Query",
+      "status": "Finalized",
+      "tx_idx": 0,
+      "txn_result": "{\"Ok\":\"{\\\"case_id\\\":\\\"writ-loss-452df2b889994951b10b753f1a07c0c5\\\",\\\"invoice_id\\\":\\\"INV-123\\\",\\\"cents\\\":4825000,\\\"currency\\\":\\\"USD\\\",\\\"caller\\\":\\\"6ace6dc03f3ff7374bd9d4130c0986ae711d25b51c2f3871e7ded25f0411c80cdf2c9fef\\\",\\\"origin\\\":\\\"6ace6dc03f3ff7374bd9d4130c0986ae711d25b51c2f3871e7ded25f0411c80cdf2c9fef\\\",\\\"txn_id\\\":\\\"aaaaaarbbubwyskpo6ceab45hitwru7aqgte2w2pjdwh6qwc64yxps6iza\\\",\\\"block_height\\\":6086,\\\"policy\\\":\\\"payments.acme & release.treasury & !hold.compliance\\\"}\"}",
+      "txn_ticket": "aaaaaavjskhlicwfepzg2xqkfntydouy7ojlck2cda65etl6o22c3xkuvy"
+    },
+    "restored_sha256": "9fcc1cf945994a5a6d61d9a60f78836106aff17062e387fa5e9ee58f77065f14",
+    "scope": "One administrator. The primary remained online. The audit process used a second Sentinel and a separate wallet.",
+    "vm": "weilliptic-poc",
+    "wasm_sha256": "1581bd62b950df642c57f9440429210af75b78170b62aec1c209d41ff0a068f2"
+  },
+  "read_ticket": "aaaaaavjskhlicwfepzg2xqkfntydouy7ojlck2cda65etl6o22c3xkuvy",
+  "receipt": {
+    "block_height": 6086,
+    "caller": "6ace6dc03f3ff7374bd9d4130c0986ae711d25b51c2f3871e7ded25f0411c80cdf2c9fef",
+    "case_id": "writ-loss-452df2b889994951b10b753f1a07c0c5",
+    "cents": 4825000,
+    "currency": "USD",
+    "invoice_id": "INV-123",
+    "origin": "6ace6dc03f3ff7374bd9d4130c0986ae711d25b51c2f3871e7ded25f0411c80cdf2c9fef",
+    "policy": "payments.acme & release.treasury & !hold.compliance",
+    "txn_id": "aaaaaarbbubwyskpo6ceab45hitwru7aqgte2w2pjdwh6qwc64yxps6iza"
+  },
+  "recovered": true,
+  "standby": "sentinel-us-west1-1-0"
+}

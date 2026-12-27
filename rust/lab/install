@@ -1,0 +1,19 @@
+#!/bin/bash
+# Fresh lab only. Never clean up or replace a pre-existing chain.
+set -euo pipefail
+cd "$HOME/writ-rs-lab"
+umask 077
+[[ -s writ_invoice.wasm && -s writ_invoice.widl && ! -e deployed.id && ! -e agent && ! -e operator && ! -e auditor ]]
+sudo -n docker image inspect weilliptic-deployer:latest >/dev/null
+if [[ ! -d /var/log/weilliptic ]]; then sudo -n install -d -m 700 -o ubuntu /var/log/weilliptic; fi
+bash bootstrap.sh
+bash wallets
+source ids
+echo "deploy -f $PWD/writ_invoice.wasm -p $PWD/writ_invoice.widl -w $pod" |
+  ./run operator | grep '^{"batch_author"' | jq -er 'select(.status=="Finalized").contract_address' >deployed.id
+bash discover
+bash resolve
+bash register
+bash standby
+bash deploy-pin
+bash policy-test

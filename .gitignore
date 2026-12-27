@@ -14,3 +14,7 @@ __pycache__/
 .coverage
 dist/
 build/
+target/
+*.wc
+*.wallet
+operators.local.json

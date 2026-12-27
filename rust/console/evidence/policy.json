@@ -1,0 +1,143 @@
+{
+  "checked_at_ms": 1798359924971,
+  "contract": "aaaaaavyeskdcenvjmfcw2642efl46sv7d7pxsbiqzrswhg5ixbheezamu",
+  "digest": "1581bd62b950df642c57f9440429210af75b78170b62aec1c209d41ff0a068f2",
+  "scope": "Disposable single-administrator WeilChain. Test labels and key changes are recorded by the harness.",
+  "tests": [
+    {
+      "allowed": true,
+      "expected": "Allowed",
+      "name": "Both grants active",
+      "query": {
+        "batch_author": "",
+        "batch_id": "",
+        "block_height": 0,
+        "creation_time": "",
+        "method_kind": "Query",
+        "status": "Finalized",
+        "tx_idx": 0,
+        "txn_result": "{\"Ok\":\"{\\\"case_id\\\":\\\"writ-policy-1798355331-initial\\\",\\\"invoice_id\\\":\\\"INV-123\\\",\\\"cents\\\":4825000,\\\"currency\\\":\\\"USD\\\",\\\"caller\\\":\\\"6ace6dc03f3ff7374bd9d4130c0986ae711d25b51c2f3871e7ded25f0411c80cdf2c9fef\\\",\\\"origin\\\":\\\"6ace6dc03f3ff7374bd9d4130c0986ae711d25b51c2f3871e7ded25f0411c80cdf2c9fef\\\",\\\"txn_id\\\":\\\"aaaaaawxhsodmwvpsfg53nehzds3q45s3fkbcjfmdobdcubb3oj4g4pxta\\\",\\\"block_height\\\":6949,\\\"policy\\\":\\\"payments.acme & release.treasury & !hold.compliance\\\"}\"}",
+        "txn_ticket": "aaaaaasd2cjonwkpxhxe6d4hrqkupwvea4isqqqbh5abssdn6gpfysldpe"
+      },
+      "release": {
+        "batch_author": "pod-us-west1-2-0.weilliptic.writ.svc.cluster.local-8000",
+        "batch_id": "a48a87ef31d18da676affb7dea238b25ff61b8c91fe4fde66bd37da5709af543",
+        "block_height": 6949,
+        "creation_time": "2026-12-27T07:08:52Z",
+        "method_kind": "Mutate",
+        "status": "Finalized",
+        "tx_idx": 0,
+        "txn_result": "{\"Ok\":\"{\\\"case_id\\\":\\\"writ-policy-1798355331-initial\\\",\\\"invoice_id\\\":\\\"INV-123\\\",\\\"cents\\\":4825000,\\\"currency\\\":\\\"USD\\\",\\\"caller\\\":\\\"6ace6dc03f3ff7374bd9d4130c0986ae711d25b51c2f3871e7ded25f0411c80cdf2c9fef\\\",\\\"origin\\\":\\\"6ace6dc03f3ff7374bd9d4130c0986ae711d25b51c2f3871e7ded25f0411c80cdf2c9fef\\\",\\\"txn_id\\\":\\\"aaaaaawxhsodmwvpsfg53nehzds3q45s3fkbcjfmdobdcubb3oj4g4pxta\\\",\\\"block_height\\\":6949,\\\"policy\\\":\\\"payments.acme & release.treasury & !hold.compliance\\\"}\"}",
+        "txn_ticket": "aaaaaawxhsodmwvpsfg53nehzds3q45s3fkbcjfmdobdcubb3oj4g4pxta"
+      }
+    },
+    {
+      "allowed": false,
+      "expected": "Duplicate rejected",
+      "name": "Duplicate release",
+      "query": {
+        "batch_author": "",
+        "batch_id": "",
+        "block_height": 0,
+        "creation_time": "",
+        "method_kind": "Query",
+        "status": "Finalized",
+        "tx_idx": 0,
+        "txn_result": "{\"Ok\":\"{\\\"case_id\\\":\\\"writ-policy-1798355331-initial\\\",\\\"invoice_id\\\":\\\"INV-123\\\",\\\"cents\\\":4825000,\\\"currency\\\":\\\"USD\\\",\\\"caller\\\":\\\"6ace6dc03f3ff7374bd9d4130c0986ae711d25b51c2f3871e7ded25f0411c80cdf2c9fef\\\",\\\"origin\\\":\\\"6ace6dc03f3ff7374bd9d4130c0986ae711d25b51c2f3871e7ded25f0411c80cdf2c9fef\\\",\\\"txn_id\\\":\\\"aaaaaawxhsodmwvpsfg53nehzds3q45s3fkbcjfmdobdcubb3oj4g4pxta\\\",\\\"block_height\\\":6949,\\\"policy\\\":\\\"payments.acme & release.treasury & !hold.compliance\\\"}\"}",
+        "txn_ticket": "aaaaaax3yffb3lcgnjs2iy7su47yeltlen4abhkjxu7pcydxexlatrxsoi"
+      },
+      "release": {
+        "batch_author": "pod-us-west1-3-0.weilliptic.writ.svc.cluster.local-8000",
+        "batch_id": "91eba8444d0d2fc20b58dcd742ac0f4db97fafdb46f8777342b75c0f17764f78",
+        "block_height": 6973,
+        "creation_time": "2026-12-27T07:08:55Z",
+        "method_kind": "Mutate",
+        "status": "Failed",
+        "tx_idx": 0,
+        "txn_result": "{\"Err\":{\"FunctionReturnedWithError\":{\"method_name\":\"release\",\"err_msg\":\"case already released\"}}}",
+        "txn_ticket": "aaaaaawfjhbmfu324mbyb4mmju2rhiuesqpzmwb2jqnranwzsopqzhprly"
+      }
+    },
+    {
+      "allowed": false,
+      "expected": "Denied",
+      "name": "Compliance hold",
+      "query": {
+        "batch_author": "",
+        "batch_id": "",
+        "block_height": 0,
+        "creation_time": "",
+        "method_kind": "Query",
+        "status": "Finalized",
+        "tx_idx": 0,
+        "txn_result": "{\"Ok\":\"null\"}",
+        "txn_ticket": "aaaaaaxvxcud6xceibubwxwrqpv7kgq4c64rhdormzh5k4furakmpnsece"
+      },
+      "release": {
+        "batch_author": "pod-us-west1-0-0.weilliptic.writ.svc.cluster.local-8000",
+        "batch_id": "bf6a6c4d9ce0694ddd6ce780e44717bf8cd1e0a8510ff23ae063d32034f583bd",
+        "block_height": 7047,
+        "creation_time": "2026-12-27T07:09:02Z",
+        "method_kind": "Mutate",
+        "status": "Failed",
+        "tx_idx": 0,
+        "txn_result": "{\"Err\":{\"FunctionReturnedWithError\":{\"method_name\":\"release\",\"err_msg\":\"sender address not authorized\"}}}",
+        "txn_ticket": "aaaaaari5yyaqqyl5a4eh3265biubaxesctldrehhslo54tdqyc4gbigz4"
+      }
+    },
+    {
+      "allowed": false,
+      "expected": "Denied",
+      "name": "Treasury grant revoked",
+      "query": {
+        "batch_author": "",
+        "batch_id": "",
+        "block_height": 0,
+        "creation_time": "",
+        "method_kind": "Query",
+        "status": "Finalized",
+        "tx_idx": 0,
+        "txn_result": "{\"Ok\":\"null\"}",
+        "txn_ticket": "aaaaaawggugxdvtncl24l6tjmjuxwaclk3a3hc2yr2ufojo5vf7vjarzke"
+      },
+      "release": {
+        "batch_author": "pod-us-west1-1-0.weilliptic.writ.svc.cluster.local-8000",
+        "batch_id": "973aa48583a942dd297ccf04e94c4d2cb37721f2b980db6e02d880b1708046fa",
+        "block_height": 7170,
+        "creation_time": "2026-12-27T07:09:14Z",
+        "method_kind": "Mutate",
+        "status": "Failed",
+        "tx_idx": 0,
+        "txn_result": "{\"Err\":{\"FunctionReturnedWithError\":{\"method_name\":\"release\",\"err_msg\":\"sender address not authorized\"}}}",
+        "txn_ticket": "aaaaaaxzkeung7yfc2egrco3oxln2fx4g6e5hmhj5w4muyfspqm6ieyaoy"
+      }
+    },
+    {
+      "allowed": true,
+      "expected": "Allowed",
+      "name": "Grants restored",
+      "query": {
+        "batch_author": "",
+        "batch_id": "",
+        "block_height": 0,
+        "creation_time": "",
+        "method_kind": "Query",
+        "status": "Finalized",
+        "tx_idx": 0,
+        "txn_result": "{\"Ok\":\"{\\\"case_id\\\":\\\"writ-policy-1798355331-restored\\\",\\\"invoice_id\\\":\\\"INV-123\\\",\\\"cents\\\":4825000,\\\"currency\\\":\\\"USD\\\",\\\"caller\\\":\\\"6ace6dc03f3ff7374bd9d4130c0986ae711d25b51c2f3871e7ded25f0411c80cdf2c9fef\\\",\\\"origin\\\":\\\"6ace6dc03f3ff7374bd9d4130c0986ae711d25b51c2f3871e7ded25f0411c80cdf2c9fef\\\",\\\"txn_id\\\":\\\"aaaaaawbjjb44zcowtdfxtyhmu2r6owrwi54tulf4oe5yqv76r7bef4u3i\\\",\\\"block_height\\\":7248,\\\"policy\\\":\\\"payments.acme & release.treasury & !hold.compliance\\\"}\"}",
+        "txn_ticket": "aaaaaaqdjtwna4dpfzcnpj6w3eactr3sqki3nd5q2nxgavsgxmh3amedpa"
+      },
+      "release": {
+        "batch_author": "pod-us-west1-1-0.weilliptic.writ.svc.cluster.local-8000",
+        "batch_id": "00af3032118d338ac3d692a48df31284e1e694170e4665c5c2ef2541ba31b8aa",
+        "block_height": 7248,
+        "creation_time": "2026-12-27T07:09:22Z",
+        "method_kind": "Mutate",
+        "status": "Finalized",
+        "tx_idx": 0,
+        "txn_result": "{\"Ok\":\"{\\\"case_id\\\":\\\"writ-policy-1798355331-restored\\\",\\\"invoice_id\\\":\\\"INV-123\\\",\\\"cents\\\":4825000,\\\"currency\\\":\\\"USD\\\",\\\"caller\\\":\\\"6ace6dc03f3ff7374bd9d4130c0986ae711d25b51c2f3871e7ded25f0411c80cdf2c9fef\\\",\\\"origin\\\":\\\"6ace6dc03f3ff7374bd9d4130c0986ae711d25b51c2f3871e7ded25f0411c80cdf2c9fef\\\",\\\"txn_id\\\":\\\"aaaaaawbjjb44zcowtdfxtyhmu2r6owrwi54tulf4oe5yqv76r7bef4u3i\\\",\\\"block_height\\\":7248,\\\"policy\\\":\\\"payments.acme & release.treasury & !hold.compliance\\\"}\"}",
+        "txn_ticket": "aaaaaawbjjb44zcowtdfxtyhmu2r6owrwi54tulf4oe5yqv76r7bef4u3i"
+      }
+    }
+  ]
+}

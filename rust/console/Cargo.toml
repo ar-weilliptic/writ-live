@@ -1,0 +1,19 @@
+[package]
+name = "writ-console"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "1"
+serde = {version="1", features=["derive"]}
+serde_json = "1"
+tokio = { version="1", features=["macros","rt-multi-thread","process","time","net","io-util","fs"] }
+axum = "0.8"
+uuid = { version="1", features=["v4"] }
+sha2 = "0.10"
+hex = "0.4"
+url = "2"
+ed25519-dalek = { version="2", features=["rand_core"] }
+rand_core = {version="0.6",features=["getrandom"]}
+weil-wallet = {git="https://github.com/weilliptic-public/wadk.git",rev="28d8b34c5df7c6ea1fc0a5e9906972a53f3a5ac4"}
