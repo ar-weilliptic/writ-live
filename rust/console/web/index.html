@@ -85,6 +85,7 @@
         <article>
           <div class="heading"><h2><i data-icon="shield-check"></i>Operator reports</h2><span id="report-status"></span></div>
           <p>Ask each operator to read the same case through its own Sentinel and sign the result with the Rust CLI.</p>
+          <a class="case-link" href="/wallet">Check the network in WAuth</a>
           <div id="pins"></div>
           <form id="verify-form">
             <input id="files" type="file" accept=".json,application/json" multiple hidden>
@@ -116,7 +117,7 @@
               <h2 id="recovery-title"><i data-icon="route"></i>Recover a missing receipt</h2>
               <span id="recovery-status" aria-live="polite"></span>
             </div>
-            <p class="meta">The test uses two Sentinels on this Mac under one administrator and leaves the primary online.</p>
+            <p class="meta">One administrator runs both Sentinels in the local VM. The primary stays online during this test.</p>
           </div>
           <button type="button" class="primary" id="recover" disabled><i data-icon="play"></i>Test recovery via second Sentinel</button>
         </div>
@@ -179,7 +180,7 @@
         <div><small>Valid copies left</small><strong id="survived">—</strong></div>
         <div><small>Recovery</small><strong class="word" id="recovery">Pending</strong></div>
       </div>
-      <p class="context"><i data-icon="flask-conical"></i><span><b>Local Wasm test</b> · The compiled WADK applet runs on a simulated host. Three temporary signing keys live on this Mac. No validator vote or funds transfer occurs.</span></p>
+      <p class="context"><i data-icon="flask-conical"></i><span><b>Local Wasm test</b> · The compiled WADK applet runs on a simulated host. Three temporary signing keys live on this computer. No validator vote or funds transfer occurs.</span></p>
       <div class="notice bad" role="alert" id="drill-error" hidden></div>
       <div class="grid">
         <article>

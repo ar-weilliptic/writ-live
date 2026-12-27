@@ -40,13 +40,17 @@ async fn guard(State(app): State<App>, req: Request, next: Next) -> Response {
             "Open the local console and refresh this page",
         );
     }
+    let settings_page = req.uri().path() == "/wallet";
     let mut res = next.run(req).await;
     res.headers_mut()
         .insert(header::CACHE_CONTROL, "no-store".parse().unwrap());
     res.headers_mut().insert(
         header::CONTENT_SECURITY_POLICY,
-        "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
-            .parse()
+        (if settings_page {
+            "default-src 'self'; connect-src https:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+        } else {
+            "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+        }).parse()
             .unwrap(),
     );
     res.headers_mut()
@@ -203,6 +207,19 @@ fn router(app: App) -> Router {
                 (
                     [(header::CONTENT_TYPE, "image/svg+xml")],
                     include_str!("../../../web/mark.svg"),
+                )
+            }),
+        )
+        .route(
+            "/wallet",
+            get(|| async { axum::response::Html(include_str!("../web/wallet.html")) }),
+        )
+        .route(
+            "/wallet.js",
+            get(|| async {
+                (
+                    [(header::CONTENT_TYPE, "text/javascript")],
+                    include_str!("../web/wallet.js"),
                 )
             }),
         )

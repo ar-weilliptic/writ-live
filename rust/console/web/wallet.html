@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writ · WAuth network check</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/mark.svg">
+  <script defer src="/wallet.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar"><a href="/" class="brand"><img src="/mark.svg" width="33" height="33" alt="">Writ<span>Network check</span></a><a href="/">Back to demo</a></div></header>
+  <main class="wrap">
+    <div class="intro"><div><h1>Which network is WAuth using?</h1><p>Open this page in Chrome with the Weilliptic wallet extension enabled.</p></div></div>
+    <article>
+      <div class="heading"><h2>1. Active Sentinel</h2><button type="button" id="settings" class="primary">Read WAuth settings</button></div>
+      <p>This check requests the network settings through the public wallet API. It never requests keys, signatures or transfers.</p>
+      <p id="origin" class="notice" role="status">Waiting for a wallet check.</p>
+    </article>
+    <article>
+      <div class="heading"><h2>2. WeilPod membership</h2><button type="button" class="secondary" id="lookup" disabled>Check network</button></div>
+      <p>Request the current list of pods directly from this Sentinel. The response stays in your browser.</p>
+      <p id="status" role="status"></p>
+      <div id="pods"></div>
+      <p class="footnote">The number of active nodes does not establish who administers them. To compare independently signed receipts, return to Operator reports.</p>
+    </article>
+  </main>
+</body>
+</html>
